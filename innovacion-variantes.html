@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinity · tres variantes de diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Newsreader:ital,opsz,wght@1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #263548;
+  --muted: #5c6a78;
+  --paper: #f4f6f7;
+  --paper-2: #fbfcfc;
+  --blue: #2278aa;
+  --blue-ink: #1b668e;
+  --coral: #93c3ce;
+  --wine: #33435e;
+  --line: rgba(51, 67, 94, 0.18);
+  --night: #122333;
+  --night-2: #17344a;
+}
+* { box-sizing: border-box; }
+html { background: transparent; }
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--foreground, var(--ink));
+  font-family: "DM Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 3px; }
+.board { max-width: 1180px; margin: 0 auto; padding: 26px 22px 56px; }
+.board-head { border-bottom: 1px solid var(--border, var(--line)); padding-bottom: 22px; }
+.board-kicker,
+.mock-meta small,
+.a-kicker,
+.a-showcase-top,
+.a-stat span,
+.a-bullets li,
+.a-foot,
+.a-proofline span,
+.b-label,
+.b-number span,
+.b-line-head span,
+.b-product-status,
+.c-kicker,
+.c-pill,
+.c-status {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.board-kicker { color: var(--accent, var(--blue-ink)); margin: 0 0 14px; }
+.board-title-row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(230px, 0.55fr); gap: 30px; align-items: end; }
+.board h1 { color: var(--foreground, var(--ink)); margin: 0; font-size: clamp(40px, 5.4vw, 70px); font-weight: 500; line-height: 0.92; letter-spacing: -0.06em; }
+.board h1 em { color: var(--accent, var(--blue)); font-family: "Newsreader", Georgia, serif; font-size: 1.04em; font-weight: 300; }
+.board-intro { margin: 0 0 4px; max-width: 330px; color: var(--muted-foreground, var(--muted)); font-size: 13px; line-height: 1.65; }
+.board-nav { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+.board-nav a { border: 1px solid var(--border, var(--line)); padding: 7px 10px; color: var(--foreground, var(--wine)); font-size: 10px; font-weight: 600; text-decoration: none; }
+.board-nav a:hover { border-color: var(--accent, var(--blue)); color: var(--accent, var(--blue-ink)); }
+.mock { margin-top: 44px; scroll-margin-top: 18px; }
+.mock-head { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-bottom: 13px; }
+.mock-letter { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border: 1px solid currentColor; font-size: 12px; font-weight: 700; }
+.mock-head h2 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+.mock-head p { margin: 2px 0 0; color: var(--muted-foreground, var(--muted)); font-size: 11px; line-height: 1.45; }
+.mock-tag { border: 1px solid currentColor; padding: 5px 8px; color: var(--foreground, var(--blue-ink)); font-size: 8px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+.artboard { overflow: hidden; border: 1px solid var(--border, var(--line)); }
+.mock-note { margin: 11px 0 0 54px; max-width: 760px; color: var(--muted-foreground, var(--muted)); font-size: 11px; line-height: 1.55; }
+.arrow { display: inline-block; font-family: Arial, sans-serif; font-size: 1.15em; line-height: 1; text-decoration: none; }
+
+/* A · La vitrina */
+.artboard-a { background: var(--paper-2); color: var(--ink); padding: clamp(22px, 3.6vw, 40px); }
+.a-head { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(210px, 0.65fr); gap: clamp(24px, 4vw, 60px); align-items: end; margin-bottom: 28px; }
+.a-eyebrow { margin: 0 0 12px; color: var(--blue-ink); font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
+.a-head h3 { margin: 0; font-size: clamp(40px, 5.2vw, 64px); font-weight: 500; line-height: 0.9; letter-spacing: -0.06em; }
+.a-head h3 em { color: var(--blue); font-family: "Newsreader", Georgia, serif; font-size: 1.04em; font-weight: 300; letter-spacing: -0.035em; }
+.a-intro p { margin: 0; max-width: 300px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.a-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 17px; border-top: 1px solid var(--ink); }
+.a-stat { padding: 9px 9px 0 0; border-right: 1px solid var(--line); }
+.a-stat + .a-stat { padding-left: 10px; }
+.a-stat:last-child { border-right: 0; }
+.a-stat strong { display: block; font-family: "Newsreader", Georgia, serif; font-size: 28px; font-weight: 400; line-height: 0.9; }
+.a-stat span { display: block; margin-top: 5px; color: var(--muted); font-size: 7px; letter-spacing: 0.09em; }
+.a-showcase { position: relative; overflow: hidden; background: var(--blue); color: #fff; padding: clamp(18px, 2.8vw, 28px); }
+.a-showcase::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 34px 34px; opacity: .45; pointer-events: none; }
+.a-showcase > * { position: relative; z-index: 1; }
+.a-showcase-top { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 9px; color: #fff; }
+.a-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(190px, 0.75fr); gap: clamp(20px, 4vw, 48px); padding: 24px 0 22px; }
+.a-feature { position: relative; min-width: 0; }
+.a-feature::after { content: "118"; position: absolute; right: 0; top: 10px; color: rgba(255,255,255,.10); font-family: "Newsreader", Georgia, serif; font-size: clamp(84px, 12vw, 150px); font-weight: 400; line-height: .7; letter-spacing: -0.07em; pointer-events: none; }
+.a-feature > * { position: relative; z-index: 1; }
+.a-kicker { color: #fff; }
+.a-feature h4 { margin: 9px 0 9px; font-family: "Newsreader", Georgia, serif; font-size: clamp(53px, 7.8vw, 94px); font-weight: 400; line-height: 0.78; letter-spacing: -0.065em; }
+.a-desc { margin: 0; max-width: 340px; color: #fff; font-size: 12px; line-height: 1.55; }
+.a-bullets { display: flex; flex-wrap: wrap; gap: 5px; margin: 17px 0 19px; padding: 0; list-style: none; }
+.a-bullets li { border: 1px solid rgba(255,255,255,.38); padding: 5px 7px; color: #fff; font-size: 7px; letter-spacing: 0.09em; }
+.a-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--blue-ink); padding: 10px 13px; font-size: 9px; font-weight: 700; letter-spacing: 0.03em; text-decoration: none; }
+.a-btn:hover { background: var(--coral); }
+.a-showcase a:focus-visible { outline-color: #fff; }
+.a-side { display: grid; align-content: start; gap: 15px; }
+.a-mini { border-top: 1px solid rgba(255,255,255,.42); padding-top: 9px; }
+.a-mini-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: #fff; font-size: 7px; letter-spacing: .08em; text-transform: uppercase; }
+.a-mini h5 { margin: 4px 0 5px; font-family: "Newsreader", Georgia, serif; font-size: clamp(23px, 3vw, 32px); font-weight: 400; line-height: .9; }
+.a-mini p { margin: 0 0 7px; color: #fff; font-size: 9px; line-height: 1.5; }
+.a-mini-link { color: #fff; font-size: 8px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.a-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; border-top: 1px solid rgba(255,255,255,.35); padding-top: 10px; color: #fff; }
+.a-foot a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.a-lower { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-top: 16px; }
+.a-proofline p { margin: 4px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.a-proofline strong { color: var(--ink); }
+.a-contact { flex: 0 0 auto; border-bottom: 1px solid rgba(34,120,170,.55); color: var(--blue-ink); font-size: 9px; font-weight: 700; padding-bottom: 3px; text-decoration: none; }
+.a-contact:hover { color: var(--wine); border-color: var(--wine); }
+
+/* B · El dossier */
+.artboard-b { background: #f7f8f6; color: var(--ink); padding: clamp(22px, 3.6vw, 40px); }
+.b-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr); gap: clamp(24px, 5vw, 70px); align-items: end; }
+.b-eyebrow { margin: 0 0 13px; color: var(--blue-ink); font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
+.b-head h3 { margin: 0; font-size: clamp(40px, 5.1vw, 64px); font-weight: 500; line-height: .91; letter-spacing: -.06em; }
+.b-head h3 em { color: var(--blue); font-family: "Newsreader", Georgia, serif; font-size: 1.05em; font-weight: 300; }
+.b-lead { margin: 0 0 1px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.b-grid { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: clamp(22px, 4vw, 44px); margin-top: 28px; border-top: 1px solid var(--ink); padding-top: 16px; }
+.b-numbers { border-right: 1px solid var(--line); padding-right: 20px; }
+.b-label { margin: 0 0 8px; color: var(--blue-ink); }
+.b-number { padding: 9px 0 10px; border-bottom: 1px solid var(--line); }
+.b-number strong { display: block; font-family: "Newsreader", Georgia, serif; font-size: 31px; font-weight: 400; line-height: .9; }
+.b-number span { display: block; margin-top: 4px; color: var(--muted); font-size: 7px; letter-spacing: .08em; }
+.b-contact-small { margin-top: 17px; }
+.b-contact-small p { margin: 0 0 7px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.b-contact-small a { display: inline-flex; align-items: center; gap: 7px; color: var(--blue-ink); font-size: 9px; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(34,120,170,.45); padding-bottom: 3px; }
+.b-line { border-bottom: 1px solid var(--ink); padding-bottom: 15px; margin-bottom: 17px; }
+.b-line:last-child { border-bottom: 0; margin-bottom: 0; }
+.b-line-head { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; }
+.b-line-head > span:first-child { color: var(--blue); font-family: "Newsreader", Georgia, serif; font-size: 14px; }
+.b-line-head h4 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.03em; }
+.b-line-head .b-count { color: var(--muted); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.b-line > p { margin: 4px 0 10px 40px; max-width: 540px; color: var(--muted); font-size: 10px; line-height: 1.55; }
+.b-products { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; margin-left: 40px; }
+.b-product { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; border-top: 1px solid var(--line); padding: 7px 0; }
+.b-product h5 { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .01em; }
+.b-product p { grid-column: 1; margin: -2px 0 0; color: var(--muted); font-size: 8px; line-height: 1.4; }
+.b-product-status { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--blue-ink); font-size: 7px; letter-spacing: .06em; white-space: nowrap; }
+.b-product-status.is-dev { color: var(--muted); }
+.b-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; margin-top: 20px; background: var(--wine); color: #fff; padding: 17px 18px; }
+.b-cta .b-eyebrow { color: var(--coral); margin-bottom: 5px; }
+.b-cta h4 { margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 24px; font-weight: 400; line-height: 1; }
+.b-cta p { margin: 4px 0 0; color: rgba(255,255,255,.9); font-size: 9px; line-height: 1.45; }
+.b-cta a { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--wine); padding: 10px 12px; font-size: 9px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.b-cta a:hover { background: var(--coral); }
+
+/* C · El sistema */
+.artboard-c { background: var(--night); color: #fff; padding: clamp(22px, 3.6vw, 40px); }
+.c-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(210px, .55fr); gap: 30px; align-items: end; margin-bottom: 23px; }
+.c-eyebrow { margin: 0 0 12px; color: var(--coral); font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.c-top h3 { margin: 0; font-size: clamp(40px, 5.2vw, 64px); font-weight: 500; line-height: .9; letter-spacing: -.06em; }
+.c-top h3 em { color: var(--coral); font-family: "Newsreader", Georgia, serif; font-size: 1.05em; font-weight: 300; }
+.c-top > p { margin: 0; color: rgba(255,255,255,.66); font-size: 12px; line-height: 1.65; }
+.c-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.18); }
+.c-tile { min-width: 0; padding: 16px; background: var(--night-2); }
+.c-hero { grid-column: span 5; grid-row: span 2; display: flex; flex-direction: column; background: var(--coral); color: var(--ink); }
+.c-atomix { grid-column: span 4; background: var(--blue); }
+.c-garabati { grid-column: span 3; background: #1f4d63; }
+.c-voidcore { grid-column: span 3; background: #193d52; }
+.c-lira { grid-column: span 4; background: #0e2a3c; }
+.c-contact { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; background: var(--paper); color: var(--ink); }
+.c-kicker { color: rgba(255,255,255,.64); }
+.c-hero .c-kicker, .c-contact .c-kicker { color: var(--blue-ink); }
+.c-hero strong { display: block; margin: 7px 0 4px; font-family: "Newsreader", Georgia, serif; font-size: clamp(80px, 11vw, 138px); font-weight: 400; line-height: .68; letter-spacing: -.08em; }
+.c-hero h4 { margin: 9px 0 0; max-width: 240px; font-size: 17px; font-weight: 600; line-height: 1.08; letter-spacing: -.03em; }
+.c-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 22px; }
+.c-pill { border: 1px solid rgba(38,53,72,.28); padding: 4px 6px; color: var(--ink); font-size: 7px; letter-spacing: .07em; }
+.c-atomix h4, .c-garabati h4, .c-voidcore h4, .c-lira h4 { margin: 9px 0 4px; font-family: "Newsreader", Georgia, serif; font-size: clamp(27px, 3.8vw, 39px); font-weight: 400; line-height: .85; letter-spacing: -.05em; }
+.c-atomix p, .c-garabati p, .c-voidcore p, .c-lira p { margin: 0; color: rgba(255,255,255,.88); font-size: 9px; line-height: 1.45; }
+.c-atomix .c-status { color: #fff; }
+.c-tile-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 13px; color: #fff; font-size: 8px; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.55); padding-bottom: 2px; }
+.c-status { display: inline-flex; align-items: center; gap: 5px; color: var(--coral); font-size: 7px; letter-spacing: .06em; }
+.c-status::before { content: ""; width: 4px; height: 4px; background: currentColor; border-radius: 50%; }
+.c-status.is-dev { color: rgba(255,255,255,.5); }
+.c-lira { display: flex; flex-direction: column; }
+.c-lira .c-status { margin-top: auto; padding-top: 16px; }
+.c-contact h4 { margin: 2px 0 2px; font-family: "Newsreader", Georgia, serif; font-size: 25px; font-weight: 400; line-height: 1; }
+.c-contact p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.45; }
+.c-contact a { display: inline-flex; align-items: center; gap: 8px; background: var(--blue); color: #fff; padding: 10px 12px; font-size: 9px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.c-contact a:hover { background: var(--wine); }
+
+@media (max-width: 820px) {
+  .board-title-row, .a-head, .b-head, .c-top { grid-template-columns: 1fr; gap: 18px; }
+  .a-intro p, .board-intro, .b-lead, .c-top > p { max-width: 560px; }
+  .a-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .7fr); gap: 18px; align-items: end; }
+  .a-stats { margin-top: 0; }
+  .a-main { grid-template-columns: 1fr; gap: 22px; }
+  .a-side { grid-template-columns: 1fr 1fr; }
+  .b-grid { grid-template-columns: 1fr; }
+  .b-numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 14px; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 13px; }
+  .b-label { grid-column: 1 / -1; }
+  .b-contact-small { grid-column: 1 / -1; margin-top: 9px; }
+  .c-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .c-hero { grid-column: span 6; grid-row: auto; }
+  .c-atomix, .c-garabati, .c-voidcore, .c-lira { grid-column: span 3; }
+  .c-contact { grid-column: span 6; }
+}
+@media (max-width: 600px) {
+  .board { padding: 20px 14px 44px; }
+  .mock { margin-top: 34px; }
+  .mock-head { grid-template-columns: 34px minmax(0, 1fr); }
+  .mock-tag { grid-column: 2; justify-self: start; margin-top: 2px; }
+  .mock-note { margin-left: 0; }
+  .a-intro { grid-template-columns: 1fr; }
+  .a-stats { margin-top: 2px; }
+  .a-main { padding-top: 20px; }
+  .a-side { grid-template-columns: 1fr; }
+  .a-foot { display: block; }
+  .a-foot a { display: inline-block; margin-top: 5px; }
+  .a-lower { display: block; }
+  .a-contact { display: inline-block; margin-top: 12px; }
+  .b-line-head { grid-template-columns: 24px minmax(0, 1fr); }
+  .b-line-head .b-count { grid-column: 2; justify-self: start; }
+  .b-line > p { margin-left: 34px; }
+  .b-products { grid-template-columns: 1fr; margin-left: 34px; }
+  .b-product-status { grid-column: 2; }
+  .b-cta { grid-template-columns: 1fr; gap: 13px; }
+  .b-cta a { justify-self: start; }
+  .c-atomix, .c-garabati, .c-voidcore, .c-lira { grid-column: span 6; }
+  .c-contact { grid-template-columns: 1fr; gap: 13px; }
+  .c-contact a { justify-self: start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .a-btn, .b-cta a, .c-contact a, .board-nav a { transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+}
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="board-head">
+    <p class="board-kicker">Exploración de diseño · Infinity</p>
+    <div class="board-title-row">
+      <h1>Tres formas de contar<br><em>lo que ya existe.</em></h1>
+      <p class="board-intro">La misma oferta real —7 proyectos, 4 en producción y 2 prototipos jugables— con tres jerarquías comerciales distintas. Sin precios inventados ni métricas que no estén publicadas.</p>
+    </div>
+    <nav class="board-nav" aria-label="Ir a las variantes">
+      <a href="#a">A · La vitrina</a>
+      <a href="#b">B · El dossier</a>
+      <a href="#c">C · El sistema</a>
+    </nav>
+  </header>
+
+  <section class="mock" id="a" aria-labelledby="a-title">
+    <div class="mock-head">
+      <span class="mock-letter" aria-hidden="true">A</span>
+      <div><h2 id="a-title">La vitrina</h2><p>Producto primero. La opción que mejor conserva el ADN editorial de la portada.</p></div>
+      <span class="mock-tag">Recomendada</span>
+    </div>
+    <div class="artboard artboard-a">
+      <div class="a-head">
+        <div>
+          <p class="a-eyebrow">Infinity · Laboratorio de innovación</p>
+          <h3>Lo que ya<br><em>se puede probar.</em></h3>
+        </div>
+        <div class="a-intro">
+          <p>Juegos y plataformas reales para aprender, crear y encontrarse. Esto es lo que el laboratorio ya tiene en el catálogo.</p>
+          <div class="a-stats">
+            <div class="a-stat"><strong>07</strong><span>proyectos</span></div>
+            <div class="a-stat"><strong>04</strong><span>en producción</span></div>
+            <div class="a-stat"><strong>02</strong><span>prototipos jugables</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="a-showcase">
+        <div class="a-showcase-top"><span>Infinity / catálogo 2027</span><span>5 juegos · 2 plataformas</span></div>
+        <div class="a-main">
+          <div class="a-feature">
+            <span class="a-kicker">Juego destacado · En producción</span>
+            <h4>ATOMIX</h4>
+            <p class="a-desc">La tabla periódica convertida en un universo jugable. Para repasar química sin depender de internet ni de una cuenta.</p>
+            <ul class="a-bullets">
+              <li>118 elementos</li>
+              <li>5 modos</li>
+              <li>Sin cuenta</li>
+              <li>Funciona offline</li>
+            </ul>
+            <a class="a-btn" href="https://infinity.epe.gemined.cu/atomix/" target="_blank" rel="noopener noreferrer">Probar ATOMIX <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="a-side">
+            <article class="a-mini">
+              <div class="a-mini-top"><span>En producción</span><span>3–6 años</span></div>
+              <h5>GARABATI</h5>
+              <p>8 trazos, 27 letras y 10 dígitos con voz en español para la primera escritura.</p>
+              <a class="a-mini-link" href="https://infinity.epe.gemined.cu/proyectos/garabati/" target="_blank" rel="noopener noreferrer">Ver ficha <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="a-mini">
+              <div class="a-mini-top"><span>En producción</span><span>Para equipos</span></div>
+              <h5>VOIDCORE</h5>
+              <p>Multijugador como servicio: validación, pruebas y partidas sin montar infraestructura propia.</p>
+              <a class="a-mini-link" href="https://infinity.epe.gemined.cu/proyectos/voidcore/" target="_blank" rel="noopener noreferrer">Ver ficha <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+        <div class="a-foot"><span>También: Musicalilístico · CUENTAS · LEX · LIRA</span><a href="https://infinity.epe.gemined.cu/proyectos/" target="_blank" rel="noopener noreferrer">Ver los 7 proyectos <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="a-lower">
+        <div class="a-proofline"><span>Un laboratorio con producto</span><p><strong>5 juegos + 2 plataformas</strong> en 6 áreas de experimentación. Cuatro ya están en producción.</p></div>
+        <a class="a-contact" href="mailto:infinity@epe.gemined.cu">Escribir a Infinity <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <p class="mock-note">Vende primero lo que se puede usar hoy. La franja azul concentra la propuesta, el producto y la prueba; la retícula editorial evita que parezca una landing genérica.</p>
+  </section>
+
+  <section class="mock" id="b" aria-labelledby="b-title">
+    <div class="mock-head">
+      <span class="mock-letter" aria-hidden="true">B</span>
+      <div><h2 id="b-title">El dossier</h2><p>Una ficha institucional para docentes, escuelas y posibles aliados.</p></div>
+    </div>
+    <div class="artboard artboard-b">
+      <div class="b-head">
+        <div>
+          <p class="b-eyebrow">Infinity · Laboratorio de innovación educativa</p>
+          <h3>Un laboratorio.<br><em>Siete productos.</em></h3>
+        </div>
+        <p class="b-lead">Infinity diseña experiencias que ya se pueden probar. Este es el catálogo ordenado para decidir qué llevar al aula, qué plataforma usar y con quién hablar.</p>
+      </div>
+      <div class="b-grid">
+        <aside class="b-numbers" aria-label="Infinity en números">
+          <p class="b-label">En números</p>
+          <div class="b-number"><strong>06</strong><span>áreas de experimentación</span></div>
+          <div class="b-number"><strong>07</strong><span>proyectos en catálogo</span></div>
+          <div class="b-number"><strong>04</strong><span>en producción</span></div>
+          <div class="b-number"><strong>02</strong><span>prototipos jugables</span></div>
+          <div class="b-contact-small"><p>¿Quieres probar uno en tu aula o proponer una colaboración?</p><a href="mailto:infinity@epe.gemined.cu">Hablar con Infinity <span aria-hidden="true">↗</span></a></div>
+        </aside>
+        <div>
+          <section class="b-line" aria-labelledby="b-juegos">
+            <div class="b-line-head"><span aria-hidden="true">01</span><h4 id="b-juegos">Juegos para aprender</h4><span class="b-count">5 títulos</span></div>
+            <p>Contenido propio y progreso propio. Se abren en el navegador y se juegan.</p>
+            <div class="b-products">
+              <div class="b-product"><h5>ATOMIX</h5><span class="b-product-status">En producción</span><p>Química · 118 elementos · 5 modos</p></div>
+              <div class="b-product"><h5>GARABATI</h5><span class="b-product-status">En producción</span><p>Preescritura · 3–6 años · voz en español</p></div>
+              <div class="b-product"><h5>Musicalilístico</h5><span class="b-product-status">En producción</span><p>Música · 17 rondas · 4 juegos</p></div>
+              <div class="b-product"><h5>CUENTAS</h5><span class="b-product-status">Prototipo jugable</span><p>Mesa digital · 2 jugadores · 10–20 min</p></div>
+              <div class="b-product"><h5>LEX</h5><span class="b-product-status">Prototipo jugable</span><p>Lenguaje · puzles · Biblioteca Eterna</p></div>
+            </div>
+          </section>
+          <section class="b-line" aria-labelledby="b-plataformas">
+            <div class="b-line-head"><span aria-hidden="true">02</span><h4 id="b-plataformas">Plataformas para construir</h4><span class="b-count">2 plataformas</span></div>
+            <p>La infraestructura que sostiene experiencias y partidas.</p>
+            <div class="b-products">
+              <div class="b-product"><h5>VOIDCORE</h5><span class="b-product-status">En producción</span><p>Multijugador como servicio · validación y hosting</p></div>
+              <div class="b-product"><h5>LIRA</h5><span class="b-product-status is-dev">En desarrollo</span><p>Itinerarios modulares y adaptativos · sin versión pública</p></div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="b-cta">
+        <div><p class="b-eyebrow">Siguiente paso</p><h4>¿Quieres probarlo en tu aula?</h4><p>Cuéntanos qué grupo, materia o proyecto tienes en mente.</p></div>
+        <a href="mailto:infinity@epe.gemined.cu">Escribir a Infinity <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <p class="mock-note">La más comercial en el sentido institucional: convierte el catálogo en una oferta legible, con públicos, estados y siguiente paso. Ideal si la prioridad son escuelas y alianzas.</p>
+  </section>
+
+  <section class="mock" id="c" aria-labelledby="c-title">
+    <div class="mock-head">
+      <span class="mock-letter" aria-hidden="true">C</span>
+      <div><h2 id="c-title">El sistema</h2><p>Una lectura modular y tecnológica: Infinity como plataforma de productos.</p></div>
+    </div>
+    <div class="artboard artboard-c">
+      <div class="c-top">
+        <div>
+          <p class="c-eyebrow">Infinity / Laboratorio de innovación</p>
+          <h3>Un vistazo<br><em>al catálogo.</em></h3>
+        </div>
+        <p>La oferta completa en un solo sistema: lo que está listo, lo que se puede probar y lo que viene. Sin jerarquías de folleto.</p>
+      </div>
+      <div class="c-bento">
+        <article class="c-tile c-hero">
+          <span class="c-kicker">Catálogo 2027</span>
+          <strong>07</strong>
+          <h4>proyectos, una misma idea: aprender haciendo.</h4>
+          <div class="c-pills"><span class="c-pill">5 juegos</span><span class="c-pill">2 plataformas</span><span class="c-pill">6 áreas</span><span class="c-pill">4 en producción</span></div>
+        </article>
+        <article class="c-tile c-atomix">
+          <span class="c-status">En producción</span>
+          <h4>ATOMIX</h4>
+          <p>118 elementos. 5 modos. Sin cuenta y sin conexión.</p>
+          <a class="c-tile-link" href="https://infinity.epe.gemined.cu/atomix/" target="_blank" rel="noopener noreferrer">Jugar <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="c-tile c-garabati">
+          <span class="c-status">En producción</span>
+          <h4>GARABATI</h4>
+          <p>Primera escritura para 3–6 años.</p>
+          <a class="c-tile-link" href="https://infinity.epe.gemined.cu/proyectos/garabati/" target="_blank" rel="noopener noreferrer">Ver ficha <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="c-tile c-voidcore">
+          <span class="c-status">En producción</span>
+          <h4>VOIDCORE</h4>
+          <p>Multijugador como servicio para equipos.</p>
+          <a class="c-tile-link" href="https://infinity.epe.gemined.cu/proyectos/voidcore/" target="_blank" rel="noopener noreferrer">Ver ficha <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="c-tile c-lira">
+          <span class="c-status is-dev">En desarrollo</span>
+          <h4>LIRA</h4>
+          <p>Itinerarios modulares y adaptativos. Aún sin versión pública.</p>
+          <a class="c-tile-link" href="https://infinity.epe.gemined.cu/proyectos/lira/" target="_blank" rel="noopener noreferrer">Seguir su evolución <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="c-tile c-contact">
+          <div><span class="c-kicker">Siguiente paso</span><h4>¿Construimos algo juntos?</h4><p>Infinity está abierto a nuevas ideas, desafíos y colaboraciones.</p></div>
+          <a href="mailto:infinity@epe.gemined.cu">Escribir a Infinity <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div>
+    <p class="mock-note">La más disruptiva: útil si Infinity necesita una identidad de producto propia dentro de la editorial. Gana energía y escaneabilidad; pierde algo de la calma editorial del resto de la portada.</p>
+  </section>
+</main>
+</body>
+</html>

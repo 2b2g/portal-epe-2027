@@ -1,0 +1,106 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1340px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        {
+          "slug": "paper",
+          "color": "#f4f6f7",
+          "name": "Papel"
+        },
+        {
+          "slug": "paper-deep",
+          "color": "#e4e9ec",
+          "name": "Papel profundo"
+        },
+        {
+          "slug": "ink",
+          "color": "#263548",
+          "name": "Tinta"
+        },
+        {
+          "slug": "navy",
+          "color": "#33435e",
+          "name": "Azul editorial"
+        },
+        {
+          "slug": "blue",
+          "color": "#2278aa",
+          "name": "Azul Pueblo"
+        },
+        {
+          "slug": "blue-ink",
+          "color": "#1b668e",
+          "name": "Azul profundo"
+        },
+        {
+          "slug": "coral",
+          "color": "#93c3ce",
+          "name": "Celeste"
+        },
+        {
+          "slug": "white",
+          "color": "#ffffff",
+          "name": "Blanco"
+        }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "fontFamily": "\"DM Sans\", system-ui, sans-serif",
+          "name": "DM Sans",
+          "slug": "dm-sans"
+        },
+        {
+          "fontFamily": "\"Newsreader\", Georgia, serif",
+          "name": "Newsreader",
+          "slug": "newsreader"
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "small",
+          "size": "0.8125rem",
+          "name": "Pequeña"
+        },
+        {
+          "slug": "medium",
+          "size": "1rem",
+          "name": "Media"
+        },
+        {
+          "slug": "large",
+          "size": "1.375rem",
+          "name": "Grande"
+        },
+        {
+          "slug": "x-large",
+          "size": "2.25rem",
+          "name": "Muy grande"
+        },
+        {
+          "slug": "display",
+          "size": "4rem",
+          "name": "Editorial"
+        }
+      ]
+    },
+    "spacing": {
+      "units": [
+        "px",
+        "rem",
+        "vw",
+        "%"
+      ]
+    }
+  }
+}
