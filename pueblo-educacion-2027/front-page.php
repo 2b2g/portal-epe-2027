@@ -17,7 +17,6 @@ get_header();
 	get_template_part( 'template-parts/home/offers' );
 	get_template_part( 'template-parts/home/journal' );
 	?>
-	<?php get_template_part( 'template-parts/newsletter' ); ?>
 </main>
 <?php
 get_footer();

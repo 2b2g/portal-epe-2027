@@ -112,9 +112,9 @@ $pueblo_history = pueblo_editorial_history();
 				),
 			);
 
-			foreach ( $structure as $dir ) {
+			foreach ( $structure as $index => $dir ) {
 				?>
-				<article class="editorial-structure-card">
+				<article class="editorial-structure-card<?php echo 0 === $index ? ' editorial-structure-card--lead' : ''; ?>">
 					<h3><?php echo esc_html( $dir['title'] ); ?></h3>
 					<p><?php echo esc_html( $dir['role'] ); ?></p>
 					<ul class="editorial-structure-areas">
@@ -123,6 +123,9 @@ $pueblo_history = pueblo_editorial_history();
 						<?php endforeach; ?>
 					</ul>
 				</article>
+				<?php if ( 0 === $index ) : ?>
+					<div class="editorial-structure-connector" aria-hidden="true"></div>
+				<?php endif; ?>
 				<?php
 			}
 			?>
