@@ -55,11 +55,13 @@ $pueblo_history = pueblo_editorial_history();
 			<p class="editorial-detail">
 				<?php esc_html_e( 'Gracias a nuestros autores, editores, diseñadores, especialistas y lectores por ser el motor que mantiene viva nuestra labor. ¡Seguimos educando, innovando y creando futuro!', 'pueblo-2027' ); ?>
 			</p>
-			<?php $pueblo_cubaeduca_url = pueblo_mod( 'pueblo_cubaeduca_url' ); ?>
-			<?php if ( $pueblo_cubaeduca_url ) : ?>
+			<?php $pueblo_cubaeduca_url   = pueblo_mod( 'pueblo_cubaeduca_url' ); ?>
+			<?php $pueblo_cubaeduca_text  = pueblo_mod( 'pueblo_cubaeduca_text' ); ?>
+			<?php $pueblo_cubaeduca_label = pueblo_mod( 'pueblo_cubaeduca_label' ); ?>
+			<?php if ( $pueblo_cubaeduca_url && $pueblo_cubaeduca_label ) : ?>
 				<p class="editorial-detail">
-					<?php esc_html_e( 'Los libros de la educación cubana que publicamos también se pueden encontrar en la plataforma CubaEduca.', 'pueblo-2027' ); ?>
-					<a class="text-link" href="<?php echo esc_url( $pueblo_cubaeduca_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Visitar la Biblioteca CubaEduca', 'pueblo-2027' ); ?> <?php pueblo_the_icon( 'arrow-diagonal' ); ?></a>
+					<?php if ( $pueblo_cubaeduca_text ) : ?><?php echo esc_html( $pueblo_cubaeduca_text ); ?><?php endif; ?>
+					<a class="text-link" href="<?php echo esc_url( $pueblo_cubaeduca_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $pueblo_cubaeduca_label ); ?> <?php pueblo_the_icon( 'arrow-diagonal' ); ?></a>
 				</p>
 			<?php endif; ?>
 		</div>

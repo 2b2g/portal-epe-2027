@@ -20,6 +20,8 @@ $pueblo_accent  = pueblo_mod( 'pueblo_catalog_accent' );
 $pueblo_text    = pueblo_mod( 'pueblo_catalog_text' );
 $pueblo_button  = pueblo_mod( 'pueblo_catalog_button' );
 $pueblo_cubaeduca_url = pueblo_mod( 'pueblo_cubaeduca_url' );
+$pueblo_cubaeduca_text = pueblo_mod( 'pueblo_cubaeduca_text' );
+$pueblo_cubaeduca_label = pueblo_mod( 'pueblo_cubaeduca_label' );
 $pueblo_shelf_data = array();
 
 foreach ( $pueblo_items as $pueblo_index => $pueblo_item ) {
@@ -44,10 +46,10 @@ foreach ( $pueblo_items as $pueblo_index => $pueblo_item ) {
 		<p class="catalog-empty">
 			<?php esc_html_e( 'Estamos actualizando la selección. Mientras tanto, puedes consultar todos los títulos en el catálogo digital.', 'pueblo-2027' ); ?>
 			<a class="text-link" href="<?php echo esc_url( $pueblo_url ); ?>"><?php esc_html_e( 'Visitar el catálogo', 'pueblo-2027' ); ?> <?php pueblo_the_icon( 'arrow-diagonal' ); ?></a>
-			<?php if ( $pueblo_cubaeduca_url ) : ?>
+			<?php if ( $pueblo_cubaeduca_url && $pueblo_cubaeduca_label ) : ?>
 				<br>
-				<?php esc_html_e( 'Los libros de la educación cubana también se pueden encontrar en la plataforma CubaEduca.', 'pueblo-2027' ); ?>
-				<a class="text-link" href="<?php echo esc_url( $pueblo_cubaeduca_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Visitar la Biblioteca CubaEduca', 'pueblo-2027' ); ?> <?php pueblo_the_icon( 'arrow-diagonal' ); ?></a>
+				<?php if ( $pueblo_cubaeduca_text ) : ?><?php echo esc_html( $pueblo_cubaeduca_text ); ?><?php endif; ?>
+				<a class="text-link" href="<?php echo esc_url( $pueblo_cubaeduca_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $pueblo_cubaeduca_label ); ?> <?php pueblo_the_icon( 'arrow-diagonal' ); ?></a>
 			<?php endif; ?>
 		</p>
 	<?php else : ?>
@@ -166,10 +168,10 @@ foreach ( $pueblo_items as $pueblo_index => $pueblo_item ) {
 			<p class="shelf-live sr-only" id="shelfLive" aria-live="polite"></p>
 		</div>
 
-		<?php if ( $pueblo_cubaeduca_url ) : ?>
+		<?php if ( $pueblo_cubaeduca_url && $pueblo_cubaeduca_label ) : ?>
 			<p class="catalog-cubaeduca">
-				<?php esc_html_e( 'Los libros de la educación cubana también se pueden encontrar en la plataforma CubaEduca.', 'pueblo-2027' ); ?>
-				<a class="text-link" href="<?php echo esc_url( $pueblo_cubaeduca_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Visitar la Biblioteca CubaEduca', 'pueblo-2027' ); ?> <?php pueblo_the_icon( 'arrow-diagonal' ); ?></a>
+				<?php if ( $pueblo_cubaeduca_text ) : ?><?php echo esc_html( $pueblo_cubaeduca_text ); ?><?php endif; ?>
+				<a class="text-link" href="<?php echo esc_url( $pueblo_cubaeduca_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $pueblo_cubaeduca_label ); ?> <?php pueblo_the_icon( 'arrow-diagonal' ); ?></a>
 			</p>
 		<?php endif; ?>
 
