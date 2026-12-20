@@ -111,7 +111,7 @@ function pueblo_defaults() {
 		'pueblo_editorial_kicker'          => 'La editorial · desde 1967',
 		'pueblo_editorial_lead'            => 'Una casa que aprendió a durar.',
 		'pueblo_editorial_intro'           => 'Desde 1967 publicamos los libros que acompañan la escuela cubana. Hoy reunimos edición, diseño, ilustración, impresión y contenidos digitales en una misma casa.',
-		'pueblo_editorial_history_title'   => 'Tres fechas, una vocación.',
+		'pueblo_editorial_history_title'   => 'Nuestra historia',
 		'pueblo_editorial_history_text'    => 'La historia de la editorial se entiende mejor como una conversación entre generaciones: la que escribió los primeros textos y la que hoy imagina nuevas formas de aprender.',
 		'pueblo_editorial_mission'         => 'Publicar libros y contenidos educativos y culturales que acompañen la formación de estudiantes, docentes y familias, con rigor editorial, pertinencia cubana y vocación de servicio.',
 		'pueblo_editorial_vision'          => 'Ser una casa editorial de referencia en Cuba y el Caribe, capaz de unir la tradición del libro con nuevas formas de aprender y de leer.',
@@ -161,6 +161,11 @@ function pueblo_defaults() {
 		'pueblo_journal_limit'      => 3,
 
 		// Boletín.
+		'pueblo_newsletter_eyebrow' => 'Boletín',
+		'pueblo_newsletter_title'   => 'Voces y saberes,',
+		'pueblo_newsletter_accent'  => 'en tu correo.',
+		'pueblo_newsletter_note'    => 'Te escribimos poco y solo cuando hay algo que vale la pena leer.',
+		'pueblo_newsletter_thanks'  => 'Gracias. Ya estás suscrito al boletín.',
 
 		// Pie.
 		'pueblo_footer_tagline'     => "Contenidos educativos y culturales\nque transforman el aprendizaje.",

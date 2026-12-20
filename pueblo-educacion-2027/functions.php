@@ -19,6 +19,7 @@ require_once PUEBLO_DIR . '/inc/editorial.php';
 require_once PUEBLO_DIR . '/inc/innovation.php';
 require_once PUEBLO_DIR . '/inc/catalog.php';
 require_once PUEBLO_DIR . '/inc/offers.php';
+require_once PUEBLO_DIR . '/inc/newsletter.php';
 require_once PUEBLO_DIR . '/inc/template-tags.php';
 require_once PUEBLO_DIR . '/inc/post-types.php';
 require_once PUEBLO_DIR . '/inc/woocommerce.php';
