@@ -126,9 +126,7 @@ $pueblo_history = pueblo_editorial_history();
 				<?php if ( 0 === $index ) : ?>
 					<div class="editorial-structure-connector" aria-hidden="true"></div>
 				<?php endif; ?>
-				<?php
-			}
-			?>
+				<?php } ?>
 		</div>
 	</section>
 

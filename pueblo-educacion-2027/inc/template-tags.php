@@ -30,8 +30,9 @@ function pueblo_icon( $name, $class = '', $custom_svg = '' ) {
 		'cart'            => '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>',
 		'facebook'        => '<path d="M14 9h3V6h-3a4 4 0 0 0-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2a1 1 0 0 1 1-1Z" fill="currentColor" stroke="none"/>',
 		'instagram'       => '<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/>',
-		'x'               => '<path d="M5 5l14 14M19 5 5 19"/>',
+		'x'               => '<path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" fill="currentColor" stroke="none"/>',
 		'youtube'         => '<rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/>',
+		'linkedin'        => '<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="currentColor" stroke="none"/>',
 		'chevron-left'    => '<path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
 		'chevron-right'   => '<path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
 	'accessibility'   => '<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 8v4M10 12h4M8 12h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
@@ -248,6 +249,7 @@ function pueblo_social_links() {
 		'instagram' => array( 'label' => 'Instagram', 'icon' => 'instagram' ),
 		'x'         => array( 'label' => 'X', 'icon' => 'x' ),
 		'youtube'   => array( 'label' => 'YouTube', 'icon' => 'youtube' ),
+		'linkedin'  => array( 'label' => 'LinkedIn', 'icon' => 'linkedin' ),
 	);
 
 	$links = array();
@@ -264,6 +266,28 @@ function pueblo_social_links() {
 	}
 
 	return $links;
+}
+
+/**
+ * Imprime los enlaces a redes sociales con el icono de cada red.
+ *
+ * @param string $class Clase CSS adicional.
+ */
+function pueblo_social_icons( $class = '' ) {
+	$links = pueblo_social_links();
+
+	if ( empty( $links ) ) {
+		return;
+	}
+
+	$classes = trim( 'social-links ' . $class );
+	echo '<div class="' . esc_attr( $classes ) . '">';
+	foreach ( $links as $social ) {
+		echo '<a class="social-link" href="' . esc_url( $social['url'] ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $social['label'] ) . '" title="' . esc_attr( $social['label'] ) . '">';
+		pueblo_the_icon( $social['icon'] );
+		echo '</a>';
+	}
+	echo '</div>';
 }
 
 /**

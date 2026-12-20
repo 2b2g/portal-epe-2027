@@ -30,9 +30,10 @@ function pueblo_defaults() {
 		'pueblo_phone'              => '',
 		'pueblo_address'            => "3ra A e/ 46 y 60, Miramar\nPlaya, La Habana, Cuba",
 		'pueblo_facebook'           => 'https://www.facebook.com/PuebloEditorial/',
-		'pueblo_instagram'          => '',
+		'pueblo_instagram'          => 'https://www.instagram.com/puebloeditorial',
 		'pueblo_x'                  => 'https://x.com/PuebloEditorial',
-		'pueblo_youtube'            => '',
+		'pueblo_youtube'            => 'https://www.youtube.com/@epueblo',
+		'pueblo_linkedin'           => 'https://www.linkedin.com/in/editorial-pueblo-y-educacion/',
 		'pueblo_privacy_url'        => '',
 
 		// Portada: hero.
@@ -305,6 +306,7 @@ function pueblo_customize_register( $wp_customize ) {
 	pueblo_add_field( $wp_customize, 'pueblo_instagram', 'pueblo_identity', 'Instagram', 'url' );
 	pueblo_add_field( $wp_customize, 'pueblo_x', 'pueblo_identity', 'X (Twitter)', 'url' );
 	pueblo_add_field( $wp_customize, 'pueblo_youtube', 'pueblo_identity', 'YouTube', 'url' );
+	pueblo_add_field( $wp_customize, 'pueblo_linkedin', 'pueblo_identity', 'LinkedIn', 'url' );
 	pueblo_add_field( $wp_customize, 'pueblo_privacy_url', 'pueblo_identity', __( 'Enlace a la política de privacidad', 'pueblo-2027' ), 'url' );
 
 	// Hero.

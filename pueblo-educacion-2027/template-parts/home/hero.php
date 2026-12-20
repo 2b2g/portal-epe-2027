@@ -39,6 +39,11 @@ $pueblo_accent   = pueblo_mod( 'pueblo_hero_accent' );
 			<?php endif; ?>
 		</div>
 
+		<div class="hero-social">
+			<span class="hero-social-label"><?php esc_html_e( 'Síguenos', 'pueblo-2027' ); ?></span>
+			<?php pueblo_social_icons(); ?>
+		</div>
+
 		<div class="hero-stats">
 			<?php for ( $pueblo_i = 1; $pueblo_i <= 3; $pueblo_i++ ) : ?>
 				<?php if ( pueblo_mod( 'pueblo_stat_' . $pueblo_i . '_value' ) ) : ?>

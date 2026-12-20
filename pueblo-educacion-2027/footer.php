@@ -55,11 +55,7 @@
 		</div>
 		<div>
 			<span><?php esc_html_e( 'Síguenos', 'pueblo-2027' ); ?></span>
-			<?php foreach ( pueblo_social_links() as $social ) : ?>
-				<a href="<?php echo esc_url( $social['url'] ); ?>" rel="noreferrer noopener" target="_blank">
-					<?php echo esc_html( $social['label'] ); ?>
-				</a>
-			<?php endforeach; ?>
+			<?php pueblo_social_icons(); ?>
 		</div>
 	</div>
 
