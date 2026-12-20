@@ -19,6 +19,7 @@ $pueblo_title   = pueblo_mod( 'pueblo_catalog_title' );
 $pueblo_accent  = pueblo_mod( 'pueblo_catalog_accent' );
 $pueblo_text    = pueblo_mod( 'pueblo_catalog_text' );
 $pueblo_button  = pueblo_mod( 'pueblo_catalog_button' );
+$pueblo_cubaeduca_url = pueblo_mod( 'pueblo_cubaeduca_url' );
 $pueblo_shelf_data = array();
 
 foreach ( $pueblo_items as $pueblo_index => $pueblo_item ) {
@@ -43,6 +44,11 @@ foreach ( $pueblo_items as $pueblo_index => $pueblo_item ) {
 		<p class="catalog-empty">
 			<?php esc_html_e( 'Estamos actualizando la selección. Mientras tanto, puedes consultar todos los títulos en el catálogo digital.', 'pueblo-2027' ); ?>
 			<a class="text-link" href="<?php echo esc_url( $pueblo_url ); ?>"><?php esc_html_e( 'Visitar el catálogo', 'pueblo-2027' ); ?> <?php pueblo_the_icon( 'arrow-diagonal' ); ?></a>
+			<?php if ( $pueblo_cubaeduca_url ) : ?>
+				<br>
+				<?php esc_html_e( 'Los libros de la educación cubana también se pueden encontrar en la plataforma CubaEduca.', 'pueblo-2027' ); ?>
+				<a class="text-link" href="<?php echo esc_url( $pueblo_cubaeduca_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Visitar la Biblioteca CubaEduca', 'pueblo-2027' ); ?> <?php pueblo_the_icon( 'arrow-diagonal' ); ?></a>
+			<?php endif; ?>
 		</p>
 	<?php else : ?>
 		<div class="shelf-stage" data-shelf data-total="<?php echo esc_attr( $pueblo_count ); ?>">
@@ -159,6 +165,13 @@ foreach ( $pueblo_items as $pueblo_index => $pueblo_item ) {
 
 			<p class="shelf-live sr-only" id="shelfLive" aria-live="polite"></p>
 		</div>
+
+		<?php if ( $pueblo_cubaeduca_url ) : ?>
+			<p class="catalog-cubaeduca">
+				<?php esc_html_e( 'Los libros de la educación cubana también se pueden encontrar en la plataforma CubaEduca.', 'pueblo-2027' ); ?>
+				<a class="text-link" href="<?php echo esc_url( $pueblo_cubaeduca_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Visitar la Biblioteca CubaEduca', 'pueblo-2027' ); ?> <?php pueblo_the_icon( 'arrow-diagonal' ); ?></a>
+			</p>
+		<?php endif; ?>
 
 		<script type="application/json" id="shelfData"><?php echo wp_json_encode( $pueblo_shelf_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?></script>
 	<?php endif; ?>

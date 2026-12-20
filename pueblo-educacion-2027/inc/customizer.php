@@ -63,6 +63,7 @@ function pueblo_defaults() {
 		'pueblo_catalog_text'       => 'Una selección que cambia en cada visita.',
 		'pueblo_catalog_button'     => 'Explorar todo el catálogo',
 		'pueblo_catalog_url'        => 'https://catalogo.epe.gemined.cu/',
+		'pueblo_cubaeduca_url'      => 'https://biblioteca.cubaeduca.cu/s/biblioteca-cubaeduca/page/inicio',
 		'pueblo_catalog_api_key'    => '',
 		'pueblo_catalog_limit'      => 10,
 
@@ -336,6 +337,7 @@ function pueblo_customize_register( $wp_customize ) {
 	pueblo_add_field( $wp_customize, 'pueblo_catalog_url', 'pueblo_catalog_section', __( 'Enlace del catálogo', 'pueblo-2027' ), 'url', __( 'Si se deja vacío se usa la URL base del catálogo digital.', 'pueblo-2027' ) );
 	pueblo_add_field( $wp_customize, 'pueblo_catalog_api_key', 'pueblo_catalog_section', __( 'Clave de la API del catálogo', 'pueblo-2027' ), 'password', __( 'Opcional. Permite leer la API v1 con datos completos. Si se deja vacía, el tema usa el endpoint público del catálogo. También puedes definir PUEBLO_CATALOG_API_KEY en wp-config.php.', 'pueblo-2027' ) );
 	pueblo_add_field( $wp_customize, 'pueblo_catalog_limit', 'pueblo_catalog_section', __( 'Libros en portada', 'pueblo-2027' ), 'number', __( 'Entre 3 y 10 títulos. La selección cambia al azar en cada visita.', 'pueblo-2027' ) );
+	pueblo_add_field( $wp_customize, 'pueblo_cubaeduca_url', 'pueblo_catalog_section', __( 'Enlace a la Biblioteca CubaEduca', 'pueblo-2027' ), 'url', __( 'Referencia a los libros de la educación cubana. Se muestra en el catálogo y en la página La editorial. Si se deja vacío, la referencia no se muestra.', 'pueblo-2027' ) );
 
 	// Manifiesto.
 	pueblo_add_field( $wp_customize, 'pueblo_manifesto_eyebrow', 'pueblo_manifesto_section', __( 'Antetítulo', 'pueblo-2027' ) );

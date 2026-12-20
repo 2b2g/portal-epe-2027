@@ -986,6 +986,24 @@ h3 em {
 	color: var(--ink);
 }
 
+.catalog-cubaeduca {
+	max-width: 1240px;
+	margin: 24px auto 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px 18px;
+	color: var(--muted);
+	font-size: 14px;
+	line-height: 1.6;
+	text-align: center;
+}
+
+.catalog-cubaeduca .text-link {
+	color: var(--ink);
+}
+
 /* Catálogo digital externo */
 .catalog-bar {
 	display: flex;
