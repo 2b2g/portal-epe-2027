@@ -119,6 +119,7 @@ function pueblo_defaults() {
 		'pueblo_editorial_quote_cite'      => 'Equipo editorial',
 		'pueblo_editorial_directors_title' => 'El equipo que sostiene el catálogo.',
 		'pueblo_editorial_directors_text'  => 'Las direcciones que conducen el trabajo editorial, de la primera idea al lector.',
+		'pueblo_editorial_structure_title' => 'Las direcciones',
 		'pueblo_editorial_director_1_role'  => 'Dirección General',
 		'pueblo_editorial_director_2_role'  => 'Dirección de Gestión Editorial',
 		'pueblo_editorial_director_3_role'  => 'Dirección de Producción',
@@ -387,6 +388,7 @@ function pueblo_customize_register( $wp_customize ) {
 	pueblo_add_field( $wp_customize, 'pueblo_editorial_quote_cite', 'pueblo_editorial_section', __( 'Autoría de la cita', 'pueblo-2027' ) );
 	pueblo_add_field( $wp_customize, 'pueblo_editorial_directors_title', 'pueblo_editorial_section', __( 'Direcciones: titular', 'pueblo-2027' ) );
 	pueblo_add_field( $wp_customize, 'pueblo_editorial_directors_text', 'pueblo_editorial_section', __( 'Direcciones: entradilla', 'pueblo-2027' ), 'textarea' );
+	pueblo_add_field( $wp_customize, 'pueblo_editorial_structure_title', 'pueblo_editorial_section', __( 'Estructura: titular', 'pueblo-2027' ) );
 
 	for ( $i = 1; $i <= 5; $i++ ) {
 		pueblo_add_field( $wp_customize, 'pueblo_editorial_director_' . $i . '_role', 'pueblo_editorial_section', sprintf( __( 'Dirección %d: cargo', 'pueblo-2027' ), $i ) );

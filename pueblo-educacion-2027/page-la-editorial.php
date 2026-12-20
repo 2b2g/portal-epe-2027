@@ -15,22 +15,7 @@ get_header();
 
 while ( have_posts() ) : the_post();
 
-$pueblo_history     = pueblo_editorial_history();
-$pueblo_directions  = pueblo_editorial_directions();
-$pueblo_cta_url     = pueblo_mod( 'pueblo_editorial_cta_url' );
-$pueblo_cta_url     = $pueblo_cta_url ? $pueblo_cta_url : pueblo_contact_url();
-$pueblo_cta_label   = pueblo_mod( 'pueblo_editorial_cta_label' );
-$pueblo_has_names   = false;
-
-foreach ( $pueblo_directions as $pueblo_direction ) {
-	if ( ! empty( $pueblo_direction['name'] ) ) {
-		$pueblo_has_names = true;
-		break;
-	}
-}
-
-$pueblo_directors_title = $pueblo_has_names ? pueblo_mod( 'pueblo_editorial_directors_title' ) : __( 'Las direcciones', 'pueblo-2027' );
-$pueblo_directors_text  = $pueblo_has_names ? pueblo_mod( 'pueblo_editorial_directors_text' ) : __( 'Las áreas que conducen el trabajo editorial, de la primera idea al lector.', 'pueblo-2027' );
+$pueblo_history = pueblo_editorial_history();
 ?><main id="contenido" class="editorial-page">
 	<header class="editorial-hero">
 		<div class="editorial-hero-inner">
@@ -44,16 +29,18 @@ $pueblo_directors_text  = $pueblo_has_names ? pueblo_mod( 'pueblo_editorial_dire
 		</div>
 	</header>
 
-	<section class="section">
-		<div class="section-heading">
-			<h2 class="elementor-heading-title" id="editorial-mision-title"><?php echo esc_html( pueblo_mod( 'pueblo_editorial_mission' ) ); ?></h2>
-			<p class="editorial-detail">
-				<?php echo esc_html( pueblo_mod( 'pueblo_editorial_mission_detail' ) ); ?>
-			</p>
-			<h2 class="elementor-heading-title" id="editorial-vision-title"><?php echo esc_html( pueblo_mod( 'pueblo_editorial_vision' ) ); ?></h2>
-			<p class="editorial-detail">
-				<?php echo esc_html( pueblo_mod( 'pueblo_editorial_vision_detail' ) ); ?>
-			</p>
+	<section class="editorial-principles" aria-label="<?php esc_attr_e( 'Misión y visión', 'pueblo-2027' ); ?>">
+		<div class="editorial-principles-inner">
+			<div class="editorial-principles-grid">
+				<div class="editorial-principle">
+					<span><?php esc_html_e( 'Misión', 'pueblo-2027' ); ?></span>
+					<p><?php echo esc_html( pueblo_mod( 'pueblo_editorial_mission' ) ); ?></p>
+				</div>
+				<div class="editorial-principle">
+					<span><?php esc_html_e( 'Visión', 'pueblo-2027' ); ?></span>
+					<p><?php echo esc_html( pueblo_mod( 'pueblo_editorial_vision' ) ); ?></p>
+				</div>
+			</div>
 		</div>
 	</section>
 
@@ -73,7 +60,7 @@ $pueblo_directors_text  = $pueblo_has_names ? pueblo_mod( 'pueblo_editorial_dire
 
 	<section class="editorial-structure" id="estructura" aria-labelledby="editorial-structure-title">
 		<div class="editorial-section-head">
-			<span class="eyebrow">05 / <?php esc_html_e( 'Estructura organizativa', 'pueblo-2027' ); ?></span>
+			<span class="eyebrow"><?php esc_html_e( 'Estructura organizativa', 'pueblo-2027' ); ?></span>
 			<h2 id="editorial-structure-title"><?php echo esc_html( pueblo_mod( 'pueblo_editorial_structure_title' ) ); ?></h2>
 		</div>
 		<div class="editorial-structure-grid">
@@ -125,10 +112,9 @@ $pueblo_directors_text  = $pueblo_has_names ? pueblo_mod( 'pueblo_editorial_dire
 				),
 			);
 
-			foreach ( $structure as $index => $dir ) {
-				$odd = $index % 2 === 0 ? 'odd' : 'even';
+			foreach ( $structure as $dir ) {
 				?>
-				<article class="editorial-structure-card <?php echo esc_attr( $odd ); ?>">
+				<article class="editorial-structure-card">
 					<h3><?php echo esc_html( $dir['title'] ); ?></h3>
 					<p><?php echo esc_html( $dir['role'] ); ?></p>
 					<ul class="editorial-structure-areas">
@@ -143,11 +129,14 @@ $pueblo_directors_text  = $pueblo_has_names ? pueblo_mod( 'pueblo_editorial_dire
 		</div>
 	</section>
 
-	<section class="section" id="historia" aria-labelledby="editorial-history-title">
-		<h2 id="editorial-history-title" class="elementor-heading-title"><?php echo esc_html( pueblo_mod( 'pueblo_editorial_history_title' ) ); ?></h2>
+	<section class="editorial-history" id="historia" aria-labelledby="editorial-history-title">
+		<div class="editorial-section-head">
+			<h2 id="editorial-history-title"><?php echo esc_html( pueblo_mod( 'pueblo_editorial_history_title' ) ); ?></h2>
+			<p><?php echo esc_html( pueblo_mod( 'pueblo_editorial_history_text' ) ); ?></p>
+		</div>
 		<div class="editorial-history-list">
 			<?php foreach ( $pueblo_history as $item ): ?>
-				<div class="editorial-history-item <?php echo esc_attr( $item['type'] ); ?>">
+				<div class="editorial-history-item">
 					<span class="editorial-history-year"><?php echo esc_html( $item['year'] ); ?></span>
 					<h3><?php echo esc_html( $item['title'] ); ?></h3>
 					<p><?php echo esc_html( $item['text'] ); ?></p>
